@@ -1,4 +1,4 @@
-"""Traces the raster Nova Tech wordmark (logos/Nova_Tech_Wordmark.png) into vector files for the site header:
+"""Traces the raster Nova Tech wordmark (tools/Nova_Tech_Wordmark.png, a copy of the brand kit's logos/Nova_Tech_Wordmark.png) into vector files for the site header:
 assets/wordmark.svg (navy + gold) and assets/wordmark-reversed.svg (white + gold). Same method as
 source/banner/vectorize_logo.py."""
 import os, re, tempfile, vtracer
@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "..", "logos", "Nova_Tech_Wordmark.png")
+SRC = os.path.join(HERE, "Nova_Tech_Wordmark.png")
 OUT = os.path.join(HERE, "..", "assets")
 SCALE = 4
 src = Image.open(SRC).convert("RGBA")

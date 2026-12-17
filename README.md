@@ -1,42 +1,53 @@
-# Nova Tech brand kit
+# Nova Tech website
 
-Everything needed to make Nova Tech Consulting Group materials.
+Live at **https://nova-consulting.org**. Every push to `main` deploys through GitHub Actions (`.github/workflows/deploy-website.yml`) to the NovaAdmins Vercel project `nova-website`; pull requests get a preview link. Logos, fonts, the brand guide and print files live in [Nova-Tech-Umich/nova-brand](https://github.com/Nova-Tech-Umich/nova-brand).
 
-| File / folder | What it is |
+A static site for Nova Tech Consulting Group: four pages sharing one stylesheet and one script. There is no build step. The header and footer are repeated in each page, so keep the nav in sync when you change it.
+
+## Preview
+
+```
+node tools/serve.js
+```
+
+Then open http://localhost:5173. Opening `index.html` directly also works, but the browser blocks the font preloads over `file://`.
+
+## What's where
+
+| Path | What it is |
 |---|---|
-| `Nova_Tech_Brand_Guidelines.pdf` | The brand guide. Start here. |
-| `Nova_Tech_Slide_Template.pptx` | PowerPoint template: 17 example slides and 11 layouts (New Slide menu). Duplicate a slide and replace the text. |
-| `Nova_Tech_Popup_Banner_33.5x80.pdf` | Print-ready 33.5 × 80 in retractable pop-up banner (all vector, fonts embedded). `_PRINT_150dpi.jpg` is the same design as a full-resolution image for printers that want a JPG; `_preview_LOWRES.png` is for sharing only, never print. |
-| `Nova_Tech_Flag_61x38.pdf` | Print-ready 61 × 38 in flag: the logo large across the top, faint orbit rings, and the Detroit skyline on the river along the bottom (all vector). `_PRINT_150dpi.jpg` is the same design as a full-resolution image for printers that want a JPG; `_preview_LOWRES.png` is for sharing only, never print. |
-| `website/` | Local draft of the Nova website (static HTML/CSS/JS: home, for clients, for students, about & team). Run `node website/tools/serve.js` and open http://localhost:5173. See `website/README.md` for placeholders to fill in. |
-| `logos/` | Logo files. `Nova_Tech_Logo` = full lockup, `Wordmark` = no descriptor or endorsement, `_Reversed` = for navy backgrounds. `_Original.webp` is the supplied artwork. The `.svg` versions are traced vectors for large print. |
-| `fonts/` | Manrope (headings) and Inter (body). Install these before editing the template. They are embedded in the .pptx, so they show correctly for viewers without them. |
-| `source/` | Editable sources, only needed to change the guide or the slide artwork. |
+| `index.html` | Home: hero, numbers, Why Nova, three highlighted projects, and two doors to the audience pages. |
+| `clients.html` | For clients: services, all nine projects (filterable), how a semester works, photos, client application. |
+| `students.html` | For students: how selection works, roles, what a semester asks, student application. |
+| `about.html` | About and team: mission, values, Ann Arbor to Detroit, partners, co-presidents and the board (`#team`). |
+| `team.html` | Redirects to `about.html#team` (the old team page link). |
+| `styles.css` | Brand tokens at the top (`:root`), then one block per section, then responsive rules. |
+| `main.js` | Scroll reveals, number counters, the project filter, header behavior and the mobile menu. The page still works with it switched off, and it respects reduced-motion settings. |
+| `assets/` | Vector logo and wordmark, the Detroit skyline, the favicon. `photos/` are event shots from the Newlab finals, `team/` are board headshots (square, 600 px; from the Fall 2026 kickoff deck, plus Delaney's supplied photo), `partners/` are partner logos (shown in grayscale, full color on hover). |
+| `fonts/` | Manrope and Inter as WOFF2. |
+| `vendor/` | [GSAP](https://github.com/greensock/GSAP) with ScrollTrigger. Pinned copies, so the site works offline. |
+| `tools/` | `serve.js` (preview), `build-art.js` (regenerates `skyline.svg` and `favicon.svg` from `tools/detroit-skyline.js`, a copy of the brand kit's shared skyline), `vectorize_wordmark.py`, and `shoot.js` (desktop and phone screenshots for QA; needs `npm install` in `tools/`). |
 
-## Brand rules at a glance
+## Motion rules
 
-- **Colors:**
-  - Nova Navy `#021835` and Orbit Gold `#F9BA02` are primary.
-  - Signal Blue `#245A91` is the support color.
-  - White is the default background.
-  - Cloud `#EAF0F6` is for outlines, dividers and accents only, never a fill or background. Cards and panels are white (or navy) with a Cloud outline.
-- **Gold:** never use gold text on white.
-- **Type:** headings are Manrope, body is Inter (Arial fallback). Use sentence case.
-- **Logo:** use the logo files, never retype the lettering. Use the Nova Star alone only for small formats such as icons and favicons.
-- **Visual motif:** tilted orbit rings with a single gold arc, over a faint code texture: sparse binary and hex tokens (`01`, `0x3F`, `</>`) in a monospace face, fading out from the rings. The code is the tech cue and stays subtle, as background texture only.
+The site uses the browser's own scrolling: no smooth-scroll library and no effects tied to the scroll position. Reveals and hover effects are short (under about half a second) and ease-out. The headline mask leaves room for descenders. Keep it that way when editing.
 
-## Editing the sources
+## Placeholders to fill before launch
 
-- **Brand guide:** edit `source/brand-guide/brand-guide.html`, then print it to PDF with Chrome:
-  ```
-  chrome --headless=new --no-pdf-header-footer --virtual-time-budget=8000 --print-to-pdf=Nova_Tech_Brand_Guidelines.pdf source/brand-guide/brand-guide.html
-  ```
-- **Slide template:**
-  - The `.pptx` itself is the source of truth. Edit it in PowerPoint, or script it through python-pptx or PowerPoint COM.
-  - Layout backgrounds are the PNGs in `source/slide-art/assets/`.
-  - To change the artwork, run `npm install` and then `npm run build` in `source/slide-art/`. After that, re-apply the PNG to the layout background (Slide Master → Format Background → Picture).
-- **Pop-up banner:** the layout and the Detroit skyline art are in `source/banner/build.js`. Edit it, then in that folder run `node build.js` and `render.ps1` to re-print the PDF. The core values use the `orbit` treatment; the other treatments in `banner-options/` can be rebuilt with `node build.js <rules|cards|pills|band|numbered|compass|outline>`. The Instagram and website lines are placeholders to fill in before printing. `vectorize_logo.py` re-traces the vector logo from the PNG.
-- **Flag:** edit `source/flag/build.js` (it reuses the banner's vector logo and the shared skyline in `source/shared/detroit-skyline.js`), then run `node build.js` and `render.ps1` in that folder.
-- **Tools:**
-  - `source/tools/export.ps1 -Src deck.pptx -OutDir out/` renders every slide to PNG through PowerPoint.
-  - `source/tools/dump.py deck.pptx out.json` writes a readable JSON summary of layouts, shapes, text and notes, which is useful for diffing two versions.
+Search the `.html` files for `TODO`:
+
+- the client application link ("Apply as a client");
+- the student application link ("Apply to join");
+- Nova's email address (currently `email@website.com`);
+- Instagram and LinkedIn links (currently `@instagram_handle`).
+
+
+## Content to confirm
+
+Everything comes from `Tech_Plus_Organization_Overview.docx` and techplusumich.org/consulting:
+
+- Fall 2026 numbers: 20 projects (shown as "last semester"; update each term), 75+ consultants.
+- Client names and project results.
+- The partner list.
+
+Check that the clients, the students in the photos and the partners are comfortable being shown publicly, and that the partners still apply to Nova after the split from DevOps.

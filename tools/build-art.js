@@ -4,7 +4,7 @@
 // Run: node build-art.js
 const fs = require("fs");
 const path = require("path");
-const SKY = require("../../source/shared/detroit-skyline");
+const SKY = require("./detroit-skyline");
 
 const GOLD = "#F9BA02";
 const OUT = path.join(__dirname, "..", "assets");

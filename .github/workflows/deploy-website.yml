@@ -1,14 +1,12 @@
-# Deploys the Nova website (the website/ folder) to Vercel: NovaAdmins account, project nova-website,
-# served at nova-consulting.org. Pushes to main that touch website/ go live; pull requests get a preview.
+# Deploys the Nova website to Vercel: NovaAdmins account, project nova-website,
+# served at nova-consulting.org. Every push to main goes live; pull requests get a preview.
 # Needs repo secrets VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID, owned by NovaAdmins.
 name: Deploy website
 
 on:
   push:
     branches: [main]
-    paths: ["website/**", ".github/workflows/deploy-website.yml"]
   pull_request:
-    paths: ["website/**"]
   workflow_dispatch:
 
 concurrency:
@@ -37,7 +35,6 @@ jobs:
 
       - name: Deploy
         id: deploy
-        working-directory: website
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then flag=""; else flag="--prod"; fi
           url=$(vercel deploy $flag --yes --token=${{ secrets.VERCEL_TOKEN }})
