@@ -1,0 +1,6 @@
+{
+  "name": "nova-popup-banner",
+  "private": true,
+  "description": "Builds the 33.5 x 80 in Nova Tech pop-up banner (banner.html), printed to PDF with headless Chrome via render.ps1",
+  "scripts": { "build": "node build.js" }
+}

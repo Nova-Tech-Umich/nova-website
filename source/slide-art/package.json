@@ -1,0 +1,7 @@
+{
+  "name": "nova-slide-art",
+  "private": true,
+  "description": "Regenerates the Nova Tech slide background and graphic PNGs in ./assets",
+  "scripts": { "build": "node gen-assets.js" },
+  "dependencies": { "sharp": "^0.35.6" }
+}

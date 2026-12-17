@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nova Tech Brand Guidelines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#021835; --navy-2:#0B2A52; --gold:#F9BA02; --blue:#245A91; --cloud:#EAF0F6; --white:#fff;
+    --ink:#021835; --muted:#4A5E78; --line:#D5DFEA;
+  }
+  @page{ size: 8.5in 11in; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#fff; }
+  body{ font-family:Inter, Arial, sans-serif; color:var(--ink); font-size:10.5pt; line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  h1,h2,h3,h4,.display{ font-family:Manrope, Arial, sans-serif; }
+  b,strong{ font-weight:600; }
+
+  .page{ width:8.5in; height:11in; position:relative; overflow:hidden; page-break-after:always; break-after:page; background:#fff; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+
+  /* ---------- running header / footer ---------- */
+  .band{ background:var(--navy); color:#fff; height:.95in; padding:0 .6in; display:flex; align-items:center; justify-content:space-between; }
+  .band .mark{ display:flex; align-items:center; gap:14px; }
+  .band .mark img{ height:.42in; }
+  .band .crumb{ font-family:Manrope; font-weight:700; font-size:8pt; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
+  .band .crumb span{ color:#fff; opacity:.7; }
+  .band .pg{ font-family:Manrope; font-weight:800; font-size:9pt; background:var(--gold); color:var(--navy); padding:5px 12px; border-radius:3px; letter-spacing:.12em; }
+
+  .body{ padding:.38in .6in 0; }
+  .foot{ position:absolute; left:.6in; right:.6in; bottom:.32in; display:flex; justify-content:space-between; font-size:7.5pt; color:var(--muted); border-top:1px solid var(--line); padding-top:7px; letter-spacing:.04em; }
+  .foot b{ color:var(--navy); }
+
+  /* ---------- section title ---------- */
+  .sec-num{ font-family:Manrope; font-weight:800; font-size:9pt; letter-spacing:.3em; color:var(--blue); text-transform:uppercase; }
+  .sec-title{ font-family:Manrope; font-weight:800; font-size:25pt; line-height:1.1; color:var(--navy); margin:4px 0 10px; letter-spacing:-.01em; }
+  .lede{ font-size:11pt; color:var(--muted); max-width:6.6in; margin-bottom:18px; }
+
+  /* gold-rule label, as on Tech Plus one-pagers */
+  .label{ display:flex; align-items:center; gap:12px; margin:18px 0 10px; font-family:Manrope; font-weight:800; font-size:8.5pt; letter-spacing:.26em; text-transform:uppercase; color:var(--navy); white-space:nowrap; }
+  .label::after{ content:""; flex:1; height:2px; background:var(--gold); }
+
+  /* ---------- components ---------- */
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+
+  .card{ background:#fff; border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:6px; padding:13px 15px; }
+  .card h4{ font-weight:800; font-size:10pt; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; display:flex; align-items:center; gap:8px; }
+  .card p{ font-size:9pt; color:#2C3E57; line-height:1.5; }
+
+  .navy-card{ background:var(--navy); color:#fff; border-radius:8px; padding:16px 18px; }
+  .navy-card h4{ color:var(--gold); font-weight:800; font-size:9pt; letter-spacing:.24em; text-transform:uppercase; margin-bottom:6px; }
+  .navy-card p{ font-size:10pt; line-height:1.55; color:#E7EDF5; }
+
+  .outline-card{ border:1px solid var(--line); border-radius:8px; padding:14px; text-align:center; }
+  .outline-card h4{ font-weight:800; font-size:9pt; letter-spacing:.12em; text-transform:uppercase; margin:6px 0 3px; }
+  .outline-card p{ font-size:8.5pt; color:var(--muted); line-height:1.45; }
+
+  .icon{ width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--gold); display:inline-flex; align-items:center; justify-content:center; font-family:Manrope; font-weight:800; font-size:10pt; flex:none; }
+  .icon.gold{ background:var(--gold); color:var(--navy); }
+  .icon svg{ width:15px; height:15px; }
+
+  .tagline{ background:var(--navy); border-radius:8px; padding:18px 22px; display:flex; align-items:center; gap:18px; color:#fff; }
+  .tagline .q{ font-family:Manrope; font-weight:800; font-size:18pt; line-height:1.15; }
+  .tagline .q em{ font-style:normal; color:var(--gold); }
+  .tagline small{ display:block; font-family:Manrope; font-size:7.5pt; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; font-weight:800; }
+
+  .chip{ display:inline-block; font-family:Manrope; font-weight:800; font-size:7pt; letter-spacing:.14em; text-transform:uppercase; padding:3px 8px; border-radius:3px; background:var(--gold); color:var(--navy); }
+  .chip.soft{ background:#fff; border:1px solid var(--line); color:var(--blue); }
+
+  table{ width:100%; border-collapse:collapse; font-size:9pt; }
+  th{ background:var(--navy); color:#fff; text-align:left; font-family:Manrope; font-weight:700; font-size:7.5pt; letter-spacing:.18em; text-transform:uppercase; padding:9px 12px; }
+  th:first-child{ border-top-left-radius:6px; } th:last-child{ border-top-right-radius:6px; }
+  td{ padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+    table.tight td{ padding:5px 12px; }
+  td.k{ font-weight:600; color:var(--navy); white-space:nowrap; }
+
+  .figure{ border:1px solid var(--line); border-radius:8px; padding:22px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .figure .cap{ position:absolute; left:12px; bottom:8px; font-size:7.5pt; color:var(--blue); }
+  .figure.dark{ background:var(--navy); border-color:var(--navy); }
+  .figure.dark .cap{ color:#9FB4CF; }
+
+  ul.ticks{ list-style:none; }
+  ul.ticks li{ position:relative; padding-left:20px; font-size:9.3pt; margin:4px 0; line-height:1.45; }
+  ul.ticks li::before{ content:"✓"; position:absolute; left:0; top:0; font-weight:800; color:var(--gold); }
+  ul.ticks.no li::before{ content:"✕"; color:#C2412D; }
+  .navy-card ul.ticks li{ color:#E7EDF5; }
+
+  .stat{ background:#fff; border:1.5px solid var(--cloud); border-radius:8px; padding:12px 14px; }
+  .stat .n{ font-family:Manrope; font-weight:800; font-size:17pt; color:var(--navy); line-height:1.1; }
+  .stat .t{ font-size:8pt; color:var(--muted); margin-top:3px; line-height:1.35; }
+
+  .star-tile{ aspect-ratio:1/1; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .star-tile svg{ width:52%; height:52%; }
+  .tile-cap{ margin-top:7px; font-size:8.5pt; line-height:1.3; } .tile-cap b{ display:block; } .tile-cap span{ color:var(--blue); }
+
+  .swatch{ border-radius:8px; overflow:hidden; border:1px solid var(--line); }
+  .swatch .c{ height:.62in; padding:10px 12px; display:flex; align-items:flex-end; font-family:Manrope; font-weight:800; font-size:7pt; letter-spacing:.2em; text-transform:uppercase; }
+  .swatch .m{ padding:7px 12px 8px; }
+  .swatch .m b{ font-family:Manrope; font-weight:800; font-size:10.5pt; display:block; }
+  .swatch .m code{ font-family:Inter; font-size:8pt; color:var(--muted); display:block; line-height:1.5; }
+  .swatch .m p{ font-size:7.8pt; color:#2C3E57; margin-top:5px; line-height:1.35; }
+
+  .steps{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:start; background:#fff; border:1.5px solid var(--cloud); border-radius:8px; padding:14px 16px; gap:8px; }
+  .steps .s{ display:flex; gap:10px; }
+  .steps h5{ font-family:Manrope; font-weight:800; font-size:8.5pt; letter-spacing:.1em; text-transform:uppercase; }
+  .steps p{ font-size:8.3pt; color:var(--muted); line-height:1.4; }
+  .steps .arr{ color:#9FB4CF; font-size:14pt; padding-top:4px; }
+
+  .note{ background:#fff; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:6px; padding:11px 14px; font-size:8.3pt; color:#2C3E57; line-height:1.5; }
+  .note b{ color:var(--navy); }
+
+  /* ---------- cover ---------- */
+  .cover{ background:var(--navy); color:#fff; }
+  .cover .orbits{ position:absolute; inset:0; }
+  .cover .top{ position:absolute; top:.6in; left:.7in; right:.7in; display:flex; justify-content:space-between; align-items:center; font-family:Manrope; font-weight:800; font-size:8pt; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+  .cover .top .pill{ background:var(--gold); color:var(--navy); padding:6px 12px; border-radius:3px; letter-spacing:.16em; }
+  .cover .logo{ position:absolute; top:2.35in; left:.7in; width:5.4in; }
+  .cover .title{ position:absolute; top:4.75in; left:.7in; right:.7in; }
+  .cover .title .kicker{ font-family:Manrope; font-weight:800; font-size:9pt; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); }
+  .cover .title h1{ font-weight:800; font-size:50pt; line-height:1.02; margin:10px 0 16px; letter-spacing:-.02em; }
+  .cover .title .rule{ width:1.1in; height:4px; background:var(--gold); margin-bottom:16px; }
+  .cover .title p{ font-size:12pt; color:#C9D6E6; max-width:4.6in; line-height:1.55; }
+  .cover .bottom{ position:absolute; left:0; right:0; bottom:0; background:var(--gold); color:var(--navy); padding:.3in .7in; display:flex; justify-content:space-between; align-items:center; }
+  .cover .bottom .tl{ font-family:Manrope; font-weight:800; font-size:15pt; }
+  .cover .bottom .meta{ text-align:right; font-size:8.5pt; font-weight:600; line-height:1.5; }
+
+  /* ---------- contents ---------- */
+  .toc{ margin-top:8px; }
+  .toc .row{ display:grid; grid-template-columns:.62in 1fr auto; align-items:center; padding:13px 0; border-bottom:1px solid var(--line); }
+  .toc .num{ font-family:Manrope; font-weight:800; font-size:20pt; color:var(--gold); line-height:1; }
+  .toc .t{ font-family:Manrope; font-weight:800; font-size:13pt; color:var(--navy); }
+  .toc .d{ font-size:8.6pt; color:var(--muted); margin-top:1px; }
+  .toc .p{ font-family:Manrope; font-weight:800; font-size:10pt; color:var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- reusable star -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="star" viewBox="-50 -50 100 100">
+      <path d="M0,-50 C4,-14 14,-4 50,0 C14,4 4,14 0,50 C-4,14 -14,4 -50,0 C-14,-4 -4,-14 0,-50 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <svg class="orbits" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">
+    <ellipse cx="560" cy="300" rx="430" ry="120" transform="rotate(-14 560 300)" fill="none" stroke="#F9BA02" stroke-opacity=".14" stroke-width="2"/>
+    <ellipse cx="600" cy="330" rx="520" ry="170" transform="rotate(-14 600 330)" fill="none" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1.5"/>
+    <ellipse cx="640" cy="360" rx="610" ry="230" transform="rotate(-14 640 360)" fill="none" stroke="#FFFFFF" stroke-opacity=".04" stroke-width="1.5"/>
+    <use href="#star" x="690" y="120" width="44" height="44" fill="#F9BA02" fill-opacity=".9"/>
+    <use href="#star" x="740" y="200" width="16" height="16" fill="#F9BA02" fill-opacity=".5"/>
+    <use href="#star" x="96" y="820" width="20" height="20" fill="#FFFFFF" fill-opacity=".18"/>
+  </svg>
+  <div class="top"><span>Nova Tech / Brand Guidelines</span><span class="pill">Winter 2027</span></div>
+  <img class="logo" src="logo-reversed.png" alt="Nova Tech Consulting Group by Business+Tech">
+  <div class="title">
+    <div class="kicker">Identity &amp; communications standards</div>
+    <h1>Brand<br>Guidelines</h1>
+    <div class="rule"></div>
+    <p>How Nova Tech Consulting Group looks, sounds and shows up for clients, members and the University of Michigan community.</p>
+  </div>
+  <div class="bottom">
+    <div class="tl">Open opportunity. Exceptional outcomes.</div>
+    <div class="meta">Version 1.0<br>Winter 2027</div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Contents</span></div></div>
+  <div class="body">
+    <div class="sec-num">Overview</div>
+    <h2 class="sec-title">Contents</h2>
+    <p class="lede">A single reference for anyone producing Nova Tech materials, from client deliverables and recruitment posts to slides, apparel and app icons.</p>
+    <div class="toc">
+      <div class="row"><div class="num">01</div><div><div class="t">Brand foundation</div><div class="d">Who we are, mission, vision, positioning and tagline</div></div><div class="p">03</div></div>
+      <div class="row"><div class="num">02</div><div><div class="t">Core values</div><div class="d">Accessibility, Excellence, Community, Growth</div></div><div class="p">04</div></div>
+      <div class="row"><div class="num">03</div><div><div class="t">Brand personality</div><div class="d">Voice and tone for members and for clients</div></div><div class="p">04</div></div>
+      <div class="row"><div class="num">04</div><div><div class="t">Visual identity</div><div class="d">Primary logo, wordmark, Nova Star, hierarchy and production files</div></div><div class="p">05</div></div>
+      <div class="row"><div class="num">05</div><div><div class="t">Color palette</div><div class="d">Nova Navy, Orbit Gold and supporting colors</div></div><div class="p">07</div></div>
+      <div class="row"><div class="num">06</div><div><div class="t">Typography</div><div class="d">Manrope and Inter, with a document type scale</div></div><div class="p">07</div></div>
+      <div class="row"><div class="num">07</div><div><div class="t">Communications and applications</div><div class="d">Recruitment, client work, social media and merchandise</div></div><div class="p">08</div></div>
+      <div class="row"><div class="num">08</div><div><div class="t">Brand management</div><div class="d">Who owns and maintains the brand</div></div><div class="p">08</div></div>
+    </div>
+    <div class="label" style="margin-top:26px">At a glance</div>
+    <div class="grid4">
+      <div class="stat"><div class="n">4</div><div class="t">Core values guiding recruitment, projects and decisions</div></div>
+      <div class="stat"><div class="n">3</div><div class="t">Logo forms: primary lockup, wordmark, Nova Star</div></div>
+      <div class="stat"><div class="n">2</div><div class="t">Primary colors: Nova Navy and Orbit Gold</div></div>
+      <div class="stat"><div class="n">2</div><div class="t">Typefaces: Manrope headlines, Inter body</div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>02</span></div>
+</section>
+
+<!-- ============ 01 FOUNDATION ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Foundation</span></div></div>
+  <div class="body">
+    <div class="sec-num">Section 01</div>
+    <h2 class="sec-title">Brand foundation</h2>
+    <p class="lede"><b style="color:var(--navy)">Nova Tech Consulting Group</b> is a student-led technology consulting organization at the University of Michigan. It brings students from different academic backgrounds together to solve real business problems through technology, offering an accessible entry point into consulting while holding client work to a high standard.</p>
+
+    <div class="grid2">
+      <div class="navy-card"><h4>Mission</h4><p>To make technology consulting accessible to students across disciplines through meaningful client work, education, mentorship and community.</p></div>
+      <div class="navy-card"><h4>Vision</h4><p>To become a trusted student-led technology consulting organization that develops capable professionals, delivers meaningful results for clients and sustains its culture across generations of student leadership.</p></div>
+    </div>
+
+    <div class="label">Positioning</div>
+    <p style="font-size:10pt;margin-bottom:12px">Nova Tech sits at the <b>intersection of business and technology</b>. It should be known for three things:</p>
+    <div class="grid3">
+      <div class="outline-card"><span class="icon gold">1</span><h4>Project quality</h4><p>Work that is thoughtful, accurate and useful to the clients who receive it.</p></div>
+      <div class="outline-card"><span class="icon gold">2</span><h4>Community breadth</h4><p>Students from every school, major and experience level working side by side.</p></div>
+      <div class="outline-card"><span class="icon gold">3</span><h4>Member growth</h4><p>Real opportunities for members to develop professionally through client work.</p></div>
+    </div>
+
+    <div class="label">Tagline</div>
+    <div class="tagline">
+      <svg width="46" height="46" style="flex:none"><use href="#star" width="46" height="46" fill="#F9BA02"/></svg>
+      <div><small>Tagline</small><div class="q">Open opportunity. <em>Exceptional outcomes.</em></div></div>
+    </div>
+    <p style="font-size:8.6pt;color:var(--muted);margin-top:10px">The first half reflects <b>accessibility</b> for prospective members; the second reflects <b>excellence</b> for clients.</p>
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>03</span></div>
+</section>
+
+<!-- ============ 02 VALUES / 03 PERSONALITY ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Values &amp; personality</span></div></div>
+  <div class="body">
+    <div class="sec-num">Section 02</div>
+    <h2 class="sec-title">Core values</h2>
+    <p class="lede" style="margin-bottom:14px">These four values guide recruitment, project execution, member development and organizational decisions. They are not just marketing language.</p>
+    <div class="grid2">
+      <div class="card"><h4><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12h13M12 6l6 6-6 6"/><path d="M21 4v16"/></svg></span>Accessibility</h4><p>Create meaningful opportunities for students across schools, majors and experience levels. Recruit beyond established business and engineering networks, make expectations clear and give interested students a fair opportunity to demonstrate their potential. <b>Accessibility does not mean lowering the standard</b> of participation or performance.</p></div>
+      <div class="card"><h4><span class="icon"><svg viewBox="-50 -50 100 100"><use href="#star" x="-50" y="-50" width="100" height="100" fill="currentColor"/></svg></span>Excellence</h4><p>Take responsibility for the quality of our work and the commitments we make. Members prepare for meetings, communicate proactively, meet deadlines and seek feedback. Teams deliver work that is thoughtful, accurate and useful to clients. <b>Leaders are held to the same standards</b> they set for others.</p></div>
+      <div class="card"><h4><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-5 6-5s5 1 6 5M12 20c.6-3 2.5-5 4-5 2 0 5 1 6 5"/></svg></span>Community</h4><p>Build genuine relationships across project teams, academic disciplines and levels of leadership. Members should feel connected beyond their assigned projects. Leadership stays approachable, <b>actively engages with analysts</b> and creates ways for members to know and support one another.</p></div>
+      <div class="card"><h4><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Growth</h4><p>Help members develop through practical experience, education, mentorship and increasing responsibility. Encourage curiosity, feedback and continuous improvement. <b>Invest in future leaders</b>, alumni relationships and the long-term development of client partnerships.</p></div>
+    </div>
+
+    <div class="sec-num" style="margin-top:24px">Section 03</div>
+    <h2 class="sec-title" style="font-size:21pt">Brand personality</h2>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <span class="chip">Professional</span><span class="chip">Approachable</span><span class="chip">Forward-looking</span>
+    </div>
+    <p style="font-size:10pt;margin-bottom:12px">Nova Tech is <b>confident in its work</b> without presenting itself as exclusive or overstating its capabilities. Tone shifts with the audience:</p>
+    <div class="grid2">
+      <div class="outline-card" style="text-align:left"><span class="chip soft">To prospective members</span><h4 style="margin-top:8px">Welcoming</h4><p>Open, encouraging and clear about how to get involved. No experience or major is assumed.</p></div>
+      <div class="outline-card" style="text-align:left"><span class="chip soft">To clients</span><h4 style="margin-top:8px">Direct · specific · accountable</h4><p>Plain language, concrete scope and evidence-backed recommendations. Commit only to what the team can deliver.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>04</span></div>
+</section>
+
+<!-- ============ 04 VISUAL IDENTITY ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Visual identity</span></div></div>
+  <div class="body">
+    <div class="sec-num">Section 04</div>
+    <h2 class="sec-title">Visual identity</h2>
+    <p class="lede" style="margin-bottom:14px">The primary logo combines the Nova Tech wordmark, the gold orbital ring and star, the Consulting Group descriptor and the by Business+Tech endorsement. The orbit suggests <b style="color:var(--navy)">progress and discovery</b>. The navy and gold palette connects the brand to Michigan.</p>
+
+    <div class="grid2" style="grid-template-columns:1.35fr 1fr">
+      <div class="figure" style="height:1.75in"><img src="logo.png" style="width:88%" alt="Primary logo"><span class="cap">Fig. 1 · Primary logo on white</span></div>
+      <div class="figure dark" style="height:1.75in"><img src="logo-reversed.png" style="width:92%" alt="Reversed logo"><span class="cap">Fig. 2 · Reversed, for dark backgrounds</span></div>
+    </div>
+
+    <div class="label">4.1 Primary logo</div>
+    <p style="font-size:9.6pt;margin-bottom:12px">Use the complete lockup for <b>official documents, website headers, recruitment materials and first introductions to clients</b>. Use it on white or light neutral backgrounds. On dark backgrounds, use the reversed version with white lettering and a gold orbit.</p>
+    <div class="grid3" style="margin-bottom:14px">
+      <div class="stat"><div class="n">½ cap height</div><div class="t">Minimum clear space on all sides, measured from the capitals in NOVA TECH</div></div>
+      <div class="stat"><div class="n">3 in</div><div class="t">Minimum width of the full lockup in print</div></div>
+      <div class="stat"><div class="n">320 px</div><div class="t">Minimum width on screen. Go larger if the endorsement is hard to read</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h4>Do</h4>
+        <ul class="ticks">
+          <li>Keep the original proportions and letter spacing</li>
+          <li>Preserve the open A, orbital ring and endorsement placement</li>
+          <li>Use supplied artwork files only</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left-color:#C2412D"><h4>Don't</h4>
+        <ul class="ticks no">
+          <li>Recreate the lettering in a standard typeface</li>
+          <li>Stretch, skew or rotate the artwork</li>
+          <li>Add shadows, glows or other effects, or alter the orbit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="label">4.2 Wordmark</div>
+    <div class="grid2" style="grid-template-columns:1.35fr 1fr;align-items:center">
+      <div class="figure" style="height:1.35in"><img src="wordmark.png" style="width:72%" alt="Wordmark"><span class="cap">Fig. 3 · Simplified wordmark</span></div>
+      <p style="font-size:9.4pt">Keeps the NOVA TECH lettering, orbit and star <b>without the descriptor or endorsement</b>. Use it for apparel, presentation headers and other horizontal placements where the full lockup is impractical.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>05</span></div>
+</section>
+
+<!-- ============ 04 continued ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Visual identity</span></div></div>
+  <div class="body">
+    <div class="sec-num">Section 04 · continued</div>
+    <h2 class="sec-title">Nova Star &amp; logo system</h2>
+
+    <div class="label" style="margin-top:8px">4.3 Secondary mark: the Nova Star</div>
+    <p style="font-size:9.4pt;margin-bottom:12px">The standalone four-point star from the primary logo. It gives the brand a recognizable mark at sizes where the full logo can't be read, and stands for <b>ambition, discovery and growth</b>.</p>
+    <div class="grid4" style="grid-template-columns:repeat(3,1fr) 1.5fr;align-items:start">
+      <div><div class="star-tile" style="background:var(--navy)"><svg><use href="#star" width="100%" height="100%" fill="#F9BA02"/></svg></div><div class="tile-cap"><b>Primary icon</b><span>Gold on navy</span></div></div>
+      <div><div class="star-tile" style="background:#fff;border:1px solid var(--line)"><svg><use href="#star" width="100%" height="100%" fill="#021835"/></svg></div><div class="tile-cap"><b>Light variant</b><span>Navy on white</span></div></div>
+      <div><div class="star-tile" style="background:var(--gold)"><svg><use href="#star" width="100%" height="100%" fill="#021835"/></svg></div><div class="tile-cap"><b>Accent variant</b><span>Navy on gold</span></div></div>
+      <div class="navy-card" style="padding:13px 15px">
+        <h4>Star rules</h4>
+        <ul class="ticks" style="font-size:8.6pt">
+          <li style="font-size:8.4pt">Gold-on-navy for favicons, BYTE and app icons, social profiles</li>
+          <li style="font-size:8.4pt">Keep upright, in original proportions</li>
+          <li style="font-size:8.4pt">No orbit, lettering, gradients, outlines or shadows</li>
+          <li style="font-size:8.4pt">Clear space ≥ ¼ star width; ~20% padding in square icons</li>
+          <li style="font-size:8.4pt">Test at 16 and 32 px; single color for embroidery</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="label">4.4 Logo hierarchy</div>
+    <table>
+      <tr><th style="width:28%">Mark</th><th>Where to use it</th></tr>
+      <tr><td class="k">Primary logo</td><td>Website headers, official documents, client deliverables</td></tr>
+      <tr><td class="k">Wordmark</td><td>Apparel, presentations, horizontal placements</td></tr>
+      <tr><td class="k">Nova Star</td><td>Favicons, app icons, social profiles, small-format branding</td></tr>
+    </table>
+
+    <div class="label">4.5 Production files</div>
+    <div class="grid4">
+      <div class="stat"><div class="n" style="font-size:12pt">SVG + PDF</div><div class="t">Approved vector masters</div></div>
+      <div class="stat"><div class="n" style="font-size:12pt">PNG</div><div class="t">Transparent, light and dark versions</div></div>
+      <div class="stat"><div class="n" style="font-size:12pt">16 · 32 · 48</div><div class="t">Favicon sizes in pixels</div></div>
+      <div class="stat"><div class="n" style="font-size:12pt">512 px</div><div class="t">PNG for app and profile use</div></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>06</span></div>
+</section>
+
+<!-- ============ 05 COLOR / 06 TYPE ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Color &amp; type</span></div></div>
+  <div class="body">
+    <div class="sec-num">Section 05</div>
+    <h2 class="sec-title">Color palette</h2>
+    <p class="lede" style="margin-bottom:14px"><b style="color:var(--navy)">Navy and gold are the primary brand colors.</b> White is the default background, Signal Blue supports charts and links, and Cloud is used only for lines.</p>
+    <div class="grid2" style="grid-template-columns:1fr 1fr;margin-bottom:10px">
+      <div class="swatch"><div class="c" style="background:var(--navy);color:var(--gold)">Primary</div><div class="m"><b>Nova Navy</b><code>#021835 · RGB 2, 24, 53</code><p>Wordmark, headings, body text, dark backgrounds</p></div></div>
+      <div class="swatch"><div class="c" style="background:var(--gold);color:var(--navy)">Primary</div><div class="m"><b>Orbit Gold</b><code>#F9BA02 · RGB 249, 186, 2</code><p>Orbit, star and selective accents. Use sparingly</p></div></div>
+    </div>
+    <div class="grid3">
+      <div class="swatch"><div class="c" style="background:var(--blue);color:#fff;height:.4in">Support</div><div class="m"><b>Signal Blue</b><code>#245A91 · 36, 90, 145</code><p>Links, charts, secondary elements</p></div></div>
+      <div class="swatch"><div class="c" style="background:#fff;color:var(--blue);height:.4in;box-shadow:inset 0 0 0 4px var(--cloud)">Lines</div><div class="m"><b>Cloud</b><code>#EAF0F6 · 234, 240, 246</code><p>Outlines, dividers and accents only. Never a fill or background</p></div></div>
+      <div class="swatch"><div class="c" style="background:#fff;color:var(--muted);height:.4in;border-bottom:1px solid var(--line)">Base</div><div class="m"><b>White</b><code>#FFFFFF · 255, 255, 255</code><p>Document and website backgrounds</p></div></div>
+    </div>
+    <div class="grid4" style="margin-top:10px">
+      <div class="card" style="padding:10px 12px"><p><b>Navy for text.</b> Body copy and headings.</p></div>
+      <div class="card" style="padding:10px 12px;border-left-color:#C2412D"><p><b>No gold text on white.</b> It's difficult to read.</p></div>
+      <div class="card" style="padding:10px 12px;border-left-color:var(--blue)"><p><b>Third color?</b> Signal Blue, not a new accent.</p></div>
+      <div class="card" style="padding:10px 12px;border-left-color:var(--cloud)"><p><b>Cloud is for lines.</b> Fills stay white or navy.</p></div>
+    </div>
+
+    <div class="sec-num" style="margin-top:10px">Section 06</div>
+    <h2 class="sec-title" style="font-size:21pt">Typography</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div class="navy-card" style="padding:10px 16px"><h4>Headlines</h4><div style="font-family:Manrope;font-weight:800;font-size:20pt;line-height:1">Manrope</div><p style="font-size:8.5pt;margin-top:4px;color:#9FB4CF">Aa Bb Cc 0123 · Bold / Semibold</p></div>
+      <div class="navy-card" style="padding:10px 16px;background:#fff;border:1.5px solid var(--cloud);color:var(--navy)"><h4 style="color:var(--blue)">Body</h4><div style="font-family:Inter;font-weight:500;font-size:20pt;line-height:1">Inter</div><p style="font-size:8.5pt;margin-top:4px;color:var(--muted)">Aa Bb Cc 0123 · Regular / Medium · fallback: Arial</p></div>
+    </div>
+    <table class="tight">
+      <tr><th>Element</th><th>Weight</th><th>Document size</th></tr>
+      <tr><td class="k" style="font-family:Manrope;font-size:12pt;font-weight:800">Document title</td><td>Bold</td><td>24–28 pt</td></tr>
+      <tr><td class="k" style="font-family:Manrope;font-size:11.5pt;font-weight:800">Section heading</td><td>Bold</td><td>15–18 pt</td></tr>
+      <tr><td class="k" style="font-family:Manrope;font-size:10pt">Subheading</td><td>Semibold</td><td>11–13 pt</td></tr>
+      <tr><td class="k" style="font-weight:400">Body copy</td><td>Regular</td><td>10.5–12 pt</td></tr>
+      <tr><td class="k" style="font-weight:400;font-size:8.5pt">Captions and tables</td><td>Regular / Medium</td><td>9–10 pt</td></tr>
+    </table>
+    <p style="font-size:8.3pt;color:var(--muted);margin-top:8px">Use sentence case for headings, left-align paragraphs and keep spacing consistent. Avoid excessive capitalization, tight body copy and decorative typefaces. Never set the logo lettering as live text; always use the artwork files.</p>
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>07</span></div>
+</section>
+
+<!-- ============ 07 COMMS / 08 MANAGEMENT ============ -->
+<section class="page">
+  <div class="band"><div class="mark"><img src="wordmark-reversed.png" alt="Nova Tech"></div><div class="crumb">Brand Guidelines <span>/ Communications</span></div></div>
+  <div class="body">
+    <div class="sec-num">Section 07</div>
+    <h2 class="sec-title">Communications and applications</h2>
+    <div class="grid3" style="margin-top:12px">
+      <div class="card"><h4><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Recruitment</h4><p>Emphasize hands-on technology consulting, professional development and relationships across campus. Make eligibility, commitments and application steps easy to understand. Don't imply that prior consulting experience or a particular major is needed unless a role genuinely requires it.</p></div>
+      <div class="card"><h4><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>Clients</h4><p>Describe the organization as student-led. Explain scope, timelines and deliverables clearly. Use plain language and support recommendations with evidence. Don't promise outcomes the team can't reasonably deliver. Use a consistent hierarchy, restrained color and legible tables.</p></div>
+      <div class="card"><h4><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span>Social &amp; merch</h4><p>Use authentic member and project photographs where appropriate. Keep promotional layouts simple, with a clear message and call to action. On apparel, prioritize legibility, use an approved production-ready logo and request a proof before ordering.</p></div>
+    </div>
+
+    <div class="label">Before anything goes out</div>
+    <div class="steps">
+      <div class="s"><span class="icon">1</span><div><h5>Check the mark</h5><p>Right logo form for the placement, with clear space and minimum size met.</p></div></div>
+      <div class="arr">→</div>
+      <div class="s"><span class="icon">2</span><div><h5>Check the system</h5><p>Navy/gold palette, Manrope and Inter, sentence-case headings.</p></div></div>
+      <div class="arr">→</div>
+      <div class="s"><span class="icon">3</span><div><h5>Check the voice</h5><p>Welcoming for members; direct, specific and accountable for clients.</p></div></div>
+    </div>
+
+    <div class="sec-num" style="margin-top:22px">Section 08</div>
+    <h2 class="sec-title" style="font-size:21pt">Brand management</h2>
+    <table>
+      <tr><th style="width:28%">Owner</th><th>Responsibility</th></tr>
+      <tr><td class="k">Marketing</td><td>Maintain approved logo files, templates, color and typography standards.</td></tr>
+      <tr><td class="k">Executive leadership</td><td>Approve brand changes, public positioning, mission, vision and endorsement wording.</td></tr>
+      <tr><td class="k">Project leadership</td><td>Ensure client-facing materials meet the organization's quality and communication standards.</td></tr>
+      <tr><td class="k">All members</td><td>Represent the organization consistently and uphold its values in day-to-day work.</td></tr>
+    </table>
+
+  </div>
+  <div class="foot"><span><b>Nova Tech Consulting Group</b> · Brand Guidelines</span><span>08</span></div>
+</section>
+
+<!-- ============ BACK COVER ============ -->
+<section class="page cover">
+  <svg class="orbits" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">
+    <ellipse cx="260" cy="820" rx="430" ry="120" transform="rotate(-14 260 820)" fill="none" stroke="#F9BA02" stroke-opacity=".14" stroke-width="2"/>
+    <ellipse cx="220" cy="800" rx="560" ry="190" transform="rotate(-14 220 800)" fill="none" stroke="#FFFFFF" stroke-opacity=".05" stroke-width="1.5"/>
+    <use href="#star" x="660" y="96" width="30" height="30" fill="#F9BA02" fill-opacity=".8"/>
+  </svg>
+  <div class="top"><span>Nova Tech / Quick reference</span><span class="pill">Version 1.0</span></div>
+  <div style="position:absolute;top:1.25in;left:.7in;right:.7in">
+    <div style="font-family:Manrope;font-weight:800;font-size:9pt;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)">On one page</div>
+    <h2 style="font-weight:800;font-size:30pt;margin:8px 0 22px;letter-spacing:-.01em">The brand at a glance</h2>
+    <div class="grid2" style="gap:14px">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px"><h4 style="color:var(--gold);font-weight:800;font-size:8.5pt;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px">Colors</h4>
+        <div style="display:flex;gap:8px"><div style="flex:2"><div style="height:.55in;border-radius:5px;background:var(--navy);border:1px solid rgba(255,255,255,.3)"></div><div style="font-size:7.5pt;margin-top:4px;color:#C9D6E6">Navy #021835</div></div><div style="flex:2"><div style="height:.55in;border-radius:5px;background:var(--gold);"></div><div style="font-size:7.5pt;margin-top:4px;color:#C9D6E6">Gold #F9BA02</div></div><div style="flex:1"><div style="height:.55in;border-radius:5px;background:var(--blue);"></div><div style="font-size:7.5pt;margin-top:4px;color:#C9D6E6">#245A91</div></div><div style="flex:1"><div style="height:.55in;border-radius:5px;border:3px solid var(--cloud);"></div><div style="font-size:7.5pt;margin-top:4px;color:#C9D6E6">Cloud · lines</div></div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px"><h4 style="color:var(--gold);font-weight:800;font-size:8.5pt;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px">Type</h4>
+        <div style="font-family:Manrope;font-weight:800;font-size:19pt;line-height:1.1">Manrope <span style="font-weight:500;font-size:10pt;color:#9FB4CF">headlines</span></div>
+        <div style="font-family:Inter;font-size:16pt;line-height:1.3">Inter <span style="font-size:10pt;color:#9FB4CF">body · Arial fallback</span></div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px"><h4 style="color:var(--gold);font-weight:800;font-size:8.5pt;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px">Values</h4>
+        <div style="font-family:Manrope;font-weight:700;font-size:12.5pt;line-height:1.6">Accessibility · Excellence<br>Community · Growth</div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px"><h4 style="color:var(--gold);font-weight:800;font-size:8.5pt;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px">Voice</h4>
+        <div style="font-size:9.5pt;line-height:1.55;color:#E7EDF5"><b>Members:</b> welcoming<br><b>Clients:</b> direct, specific, accountable</div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px"><h4 style="color:var(--gold);font-weight:800;font-size:8.5pt;letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px">Logo hierarchy</h4>
+        <div style="font-size:9pt;line-height:1.7;color:#E7EDF5"><b>Primary logo</b> · documents, web, client work<br><b>Wordmark</b> · apparel, slides, horizontal<br><b>Nova Star</b> · icons, social, small format</div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:16px 18px;display:flex;align-items:center;gap:16px"><svg width="54" height="54" style="flex:none"><use href="#star" width="54" height="54" fill="#F9BA02"/></svg>
+        <div style="font-family:Manrope;font-weight:800;font-size:13pt;line-height:1.25">Open opportunity.<br><span style="color:var(--gold)">Exceptional outcomes.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom" style="background:#fff;border-top:4px solid var(--gold)">
+    <img src="logo.png" style="height:.62in" alt="Nova Tech Consulting Group">
+    <div class="meta">Questions about the brand?<br><span style="font-family:Manrope;font-weight:800;font-size:10pt">Contact Nova Tech Marketing</span></div>
+  </div>
+</section>
+
+</body>
+</html>
