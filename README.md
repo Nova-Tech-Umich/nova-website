@@ -36,7 +36,7 @@ The site uses the browser's own scrolling: no smooth-scroll library and no effec
 
 Search the `.html` files for `TODO`:
 
-- the client application link ("Apply as a client");
+- ~~the client application link~~ done: "Apply as a client" opens https://forms.gle/eTKT2e2dast82Zx9A;
 - the student application link ("Apply to join");
 - Nova's email address (currently `email@website.com`);
 - Instagram link (currently `@instagram_handle`). LinkedIn is live: https://www.linkedin.com/company/nova-tech-consulting-group
