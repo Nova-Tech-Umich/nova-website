@@ -37,8 +37,8 @@ The site uses the browser's own scrolling: no smooth-scroll library and no effec
 Search the `.html` files for `TODO`:
 
 - ~~the client application link~~ done: "Apply as a client" opens https://forms.gle/eTKT2e2dast82Zx9A;
-- the student application link ("Apply to join");
-- Nova's email address (currently `email@website.com`);
+- the student application link: the "Apply to join" buttons currently read "Applications opening soon" (not clickable);
+- Nova's public email address (the placeholder email button on For clients was removed);
 - Instagram (@novaconsulting_umich) and LinkedIn (https://www.linkedin.com/company/nova-tech-consulting-group) are live.
 
 
