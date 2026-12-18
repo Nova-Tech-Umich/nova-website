@@ -39,7 +39,7 @@ Search the `.html` files for `TODO`:
 - the client application link ("Apply as a client");
 - the student application link ("Apply to join");
 - Nova's email address (currently `email@website.com`);
-- Instagram and LinkedIn links (currently `@instagram_handle`).
+- Instagram link (currently `@instagram_handle`). LinkedIn is live: https://www.linkedin.com/company/nova-tech-consulting-group
 
 
 ## Content to confirm
